@@ -40,15 +40,22 @@ async function main(): Promise<void> {
   const analysis = await analyze(config, { packageRoot });
   assertNoDocumentationErrors(analysis.findings);
   const model = buildModel(analysis);
-  const contributors =
+  const contributorResult =
     model.collaborators !== null && config.mode === 'write'
       ? await readGitHubContributorsAsync(packageRoot, {
+          snapshotRoot: outputRoot,
           token: process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN,
         })
-      : [];
-  const result = render(model, { outputDir, contributors });
+      : { contributors: [], source: 'none' as const };
+  if (contributorResult.diagnostic !== undefined) console.warn(contributorResult.diagnostic);
+  const result = render(model, { outputDir, contributors: contributorResult.contributors });
 
-  await write(result, config, { packageRoot, outputRoot });
+  await write(result, config, {
+    packageRoot,
+    outputRoot,
+    contributorSnapshot:
+      contributorResult.source === 'github' ? contributorResult.contributors : undefined,
+  });
 }
 
 /***

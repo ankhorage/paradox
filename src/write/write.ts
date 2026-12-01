@@ -12,7 +12,11 @@ import { syncFundingFileAsync } from './utils/syncFundingFileAsync.js';
 export async function write(
   result: RenderResult,
   config: ParadoxConfig,
-  runtime: { packageRoot: string; outputRoot: string },
+  runtime: {
+    packageRoot: string;
+    outputRoot: string;
+    contributorSnapshot?: readonly { login: string; id: number }[];
+  },
 ): Promise<void> {
   const root = runtime.packageRoot;
   const { outputRoot } = runtime;
@@ -25,6 +29,12 @@ export async function write(
   await writeFile(join(outputRoot, 'exports.json'), result.exportsJson);
   await writeFile(join(outputRoot, 'paradox.json'), result.paradoxJson);
   await writeFile(join(outputRoot, 'index.html'), result.indexHtml);
+  if (runtime.contributorSnapshot !== undefined) {
+    await writeFile(
+      join(outputRoot, 'contributors.json'),
+      `${JSON.stringify({ contributors: runtime.contributorSnapshot }, null, 2)}\n`,
+    );
+  }
 
   for (const badge of result.badges) {
     const badgePath = join(outputRoot, badge.path);

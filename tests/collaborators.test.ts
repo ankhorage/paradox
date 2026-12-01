@@ -101,7 +101,7 @@ test('safe mode does not modify the README or the old workflow', async () => {
   }
 });
 
-test('reads paginated human contributors and never follows redirects with credentials', async () => {
+test('reads paginated human and bot contributors in GitHub order without following redirects', async () => {
   const root = await createFixtureAsync();
   try {
     await writeFile(
@@ -112,7 +112,8 @@ test('reads paginated human contributors and never follows redirects with creden
     );
     const calls: string[] = [];
     const human = { type: 'User', login: 'example-user', id: 123 };
-    const records = [human, ...Array.from({ length: 99 }, () => ({ type: 'Bot' }))];
+    const bot = { type: 'Bot', login: 'renovate[bot]', id: 456 };
+    const records = [human, bot, ...Array.from({ length: 98 }, () => ({ type: 'Anonymous' }))];
     const result = await readGitHubContributorsAsync(root, {
       token: 'fixture-token',
       fetchPage: (url, init) => {
@@ -122,7 +123,10 @@ test('reads paginated human contributors and never follows redirects with creden
         return Promise.resolve(Response.json(url.endsWith('page=1') ? records : [human]));
       },
     });
-    expect(result).toEqual(contributors);
+    expect(result).toEqual({
+      contributors: [human, bot].map(({ login, id }) => ({ login, id })),
+      source: 'github',
+    });
     expect(calls).toEqual([
       'https://api.github.com/repos/example/project/contributors?per_page=100&page=1',
       'https://api.github.com/repos/example/project/contributors?per_page=100&page=2',
@@ -132,18 +136,119 @@ test('reads paginated human contributors and never follows redirects with creden
   }
 });
 
-test('fails closed on a GitHub error and skips repositories without GitHub metadata', async () => {
+test('preserves a validated snapshot during unavailable contributor retrieval', async () => {
+  const root = await createFixtureAsync();
+  try {
+    const outputRoot = join(root, 'paradox');
+    await mkdir(outputRoot, { recursive: true });
+    await writeFile(join(outputRoot, 'contributors.json'), JSON.stringify({ contributors }));
+    await writeFile(
+      join(root, 'package.json'),
+      JSON.stringify({
+        name: '@fixture/collaborators',
+        version: '1.0.0',
+        description: 'Collaborators fixture.',
+        license: 'MIT',
+        repository: 'https://github.com/example/project',
+      }),
+    );
+    const fetchPage = () => Promise.resolve(new Response('provider error', { status: 403 }));
+    expect(
+      await readGitHubContributorsAsync(root, { fetchPage, snapshotRoot: outputRoot }),
+    ).toEqual({
+      contributors,
+      diagnostic:
+        'GitHub contributor enrichment is unavailable. Preserved the last verified contributor snapshot.',
+      source: 'snapshot',
+    });
+  } finally {
+    await rm(root, { force: true, recursive: true });
+  }
+});
+
+test('omits enrichment when unavailable retrieval has no verified snapshot', async () => {
   const root = await createFixtureAsync();
   try {
     const fetchPage = () => Promise.resolve(new Response('provider error', { status: 403 }));
-    expect(await readGitHubContributorsAsync(root, { fetchPage })).toEqual([]);
     await writeFile(
       join(root, 'package.json'),
       JSON.stringify({
         repository: 'https://github.com/example/project',
       }),
     );
-    expect(readGitHubContributorsAsync(root, { fetchPage })).rejects.toThrow('HTTP 403');
+    expect(await readGitHubContributorsAsync(root, { fetchPage })).toEqual({
+      contributors: [],
+      diagnostic:
+        'GitHub contributor enrichment is unavailable. No verified contributor snapshot exists; omitted contributor enrichment.',
+      source: 'none',
+    });
+  } finally {
+    await rm(root, { force: true, recursive: true });
+  }
+});
+
+test('records an authoritative empty GitHub result as the verified snapshot', async () => {
+  const root = await createFixtureAsync();
+  const outputRoot = join(root, 'paradox');
+  try {
+    await writeFile(
+      join(root, 'package.json'),
+      JSON.stringify({
+        name: '@fixture/collaborators',
+        version: '1.0.0',
+        description: 'Collaborators fixture.',
+        license: 'MIT',
+        repository: 'https://github.com/example/project',
+      }),
+    );
+    const result = await readGitHubContributorsAsync(root, {
+      fetchPage: () => Promise.resolve(Response.json([])),
+    });
+    expect(result).toEqual({ contributors: [], source: 'github' });
+
+    const { config, result: rendered } = await renderFixtureAsync(root);
+    await write(rendered, config, {
+      packageRoot: root,
+      outputRoot,
+      contributorSnapshot: result.contributors,
+    });
+    expect(await readFile(join(outputRoot, 'contributors.json'), 'utf8')).toBe(
+      '{\n  "contributors": []\n}\n',
+    );
+  } finally {
+    await rm(root, { force: true, recursive: true });
+  }
+});
+
+test('does not publish an incomplete pagination result as a snapshot', async () => {
+  const root = await createFixtureAsync();
+  try {
+    await writeFile(
+      join(root, 'package.json'),
+      JSON.stringify({ repository: 'https://github.com/example/project' }),
+    );
+    const page = Array.from({ length: 100 }, (_, index) => ({
+      type: 'User',
+      login: `user-${index}`,
+      id: index + 1,
+    }));
+    const result = await readGitHubContributorsAsync(root, {
+      fetchPage: (url) =>
+        Promise.resolve(
+          url.endsWith('page=1')
+            ? Response.json(page)
+            : new Response('rate limited', {
+                headers: { 'retry-after': '60' },
+                status: 429,
+              }),
+        ),
+    });
+    expect(result).toEqual({
+      contributors: [],
+      diagnostic:
+        'GitHub contributor enrichment is unavailable. Retry after 60 seconds. No verified contributor snapshot exists; omitted contributor enrichment.',
+      source: 'none',
+    });
   } finally {
     await rm(root, { force: true, recursive: true });
   }
