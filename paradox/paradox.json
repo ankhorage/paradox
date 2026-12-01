@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.6.1",
+      "value": "v0.6.2",
       "color": "cb3837"
     },
     {
@@ -54,8 +54,8 @@
     {
       "id": "tests",
       "label": "tests",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "6f42c1"
     },
     {
       "id": "docs",
@@ -2978,7 +2978,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/standalone.ts",
-        "line": 57,
+        "line": 64,
         "column": 1
       }
     },
@@ -3066,7 +3066,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts",
-        "line": 38,
+        "line": 57,
         "column": 1
       }
     },
@@ -3077,18 +3077,62 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts",
-        "line": 55,
+        "line": 74,
         "column": 1
       }
     },
     {
       "name": "parseContributor",
-      "description": "Maps human account records to safe, canonical profile and avatar identifiers.",
+      "description": "Maps supported GitHub account records to safe, canonical profile and avatar identifiers.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts",
-        "line": 81,
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseContributorIdentity",
+      "description": "Validates the canonical identity fields shared by API records and persisted snapshots.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts",
+        "line": 106,
+        "column": 1
+      }
+    },
+    {
+      "name": "readContributorSnapshotAsync",
+      "description": "Reads a prior generated snapshot only when every stored identity remains valid.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts",
+        "line": 121,
+        "column": 1
+      }
+    },
+    {
+      "name": "formatUnavailableDiagnostic",
+      "description": "Produces a credential-free warning that explains whether a verified snapshot was retained.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts",
+        "line": 140,
+        "column": 1
+      }
+    },
+    {
+      "name": "formatRetryWindow",
+      "description": "Converts GitHub retry headers into an actionable delay without exposing credentials.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts",
+        "line": 159,
         "column": 1
       }
     },
@@ -8316,6 +8360,18 @@
         "sourcePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts"
       },
       {
+        "fromSymbol": "readGitHubContributorsAsync",
+        "toSymbol": "readContributorSnapshotAsync",
+        "callExpression": "readContributorSnapshotAsync",
+        "sourcePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts"
+      },
+      {
+        "fromSymbol": "readGitHubContributorsAsync",
+        "toSymbol": "formatUnavailableDiagnostic",
+        "callExpression": "formatUnavailableDiagnostic",
+        "sourcePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts"
+      },
+      {
         "fromSymbol": "resolveGitHubRepository",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
@@ -8331,6 +8387,48 @@
         "fromSymbol": "parseContributor",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
+        "sourcePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts"
+      },
+      {
+        "fromSymbol": "parseContributor",
+        "toSymbol": "parseContributorIdentity",
+        "callExpression": "parseContributorIdentity",
+        "sourcePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts"
+      },
+      {
+        "fromSymbol": "readContributorSnapshotAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts"
+      },
+      {
+        "fromSymbol": "readContributorSnapshotAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts"
+      },
+      {
+        "fromSymbol": "readContributorSnapshotAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/contributors/adapters/readGitHubContributorsAsync.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/contributors/adapters/readGitHubContributorsAsync.ts",
+        "toSymbol": "parseContributorIdentity",
+        "callExpression": "parseContributorIdentity",
+        "sourcePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts"
+      },
+      {
+        "fromSymbol": "GitHubContributorsRequestError",
+        "toSymbol": "formatRetryWindow",
+        "callExpression": "formatRetryWindow",
         "sourcePath": "src/features/contributors/adapters/readGitHubContributorsAsync.ts"
       },
       {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.2
+
+### Patch Changes
+
+- 2291cc2: Synchronize the managed Devtools toolchain and Bun runtime policy.
+- a98c626: Preserve verified contributor identities when GitHub enrichment is unavailable.
+
 ## 0.6.1
 
 ### Patch Changes

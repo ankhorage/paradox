@@ -310,7 +310,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/contributors/adapters/readGitHubContributorsAsync.ts">
       src/features/contributors/adapters/readGitHubContributorsAsync.ts
-      <small>4 functions</small>
+      <small>8 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/productDocumentation/adapters/readProductDocumentationAsync.ts">
@@ -3065,7 +3065,7 @@ analyzes the package, builds the documentation model, renders all documentation 
 and writes them to the configured output directory.</p>
 </article><article class="item" data-search="assertNoDocumentationErrors src/cli/standalone.ts Refuses to write generated artifacts when canonical documentation Rules contains errors.">
     <h3>assertNoDocumentationErrors</h3>
-    <p class="muted"><code>src/cli/standalone.ts:57:1</code></p>
+    <p class="muted"><code>src/cli/standalone.ts:64:1</code></p>
     <p>Refuses to write generated artifacts when canonical documentation Rules contains errors.</p>
 </article>
     </section>
@@ -3124,16 +3124,32 @@ Missing or non-GitHub repository metadata is not a contributor source.
 Provider failures stop generation instead of publishing an empty snapshot.</p>
 </article><article class="item" data-search="resolveGitHubRepository src/features/contributors/adapters/readGitHubContributorsAsync.ts Resolves only explicitly declared GitHub repositories, never arbitrary API destinations.">
     <h3>resolveGitHubRepository</h3>
-    <p class="muted"><code>src/features/contributors/adapters/readGitHubContributorsAsync.ts:38:1</code></p>
+    <p class="muted"><code>src/features/contributors/adapters/readGitHubContributorsAsync.ts:57:1</code></p>
     <p>Resolves only explicitly declared GitHub repositories, never arbitrary API destinations.</p>
 </article><article class="item" data-search="fetchContributorsPageAsync src/features/contributors/adapters/readGitHubContributorsAsync.ts Fetches one page from the fixed GitHub API origin and rejects incomplete responses.">
     <h3>fetchContributorsPageAsync</h3>
-    <p class="muted"><code>src/features/contributors/adapters/readGitHubContributorsAsync.ts:55:1</code></p>
+    <p class="muted"><code>src/features/contributors/adapters/readGitHubContributorsAsync.ts:74:1</code></p>
     <p>Fetches one page from the fixed GitHub API origin and rejects incomplete responses.</p>
-</article><article class="item" data-search="parseContributor src/features/contributors/adapters/readGitHubContributorsAsync.ts Maps human account records to safe, canonical profile and avatar identifiers.">
+</article><article class="item" data-search="parseContributor src/features/contributors/adapters/readGitHubContributorsAsync.ts Maps supported GitHub account records to safe, canonical profile and avatar identifiers.">
     <h3>parseContributor</h3>
-    <p class="muted"><code>src/features/contributors/adapters/readGitHubContributorsAsync.ts:81:1</code></p>
-    <p>Maps human account records to safe, canonical profile and avatar identifiers.</p>
+    <p class="muted"><code>src/features/contributors/adapters/readGitHubContributorsAsync.ts:99:1</code></p>
+    <p>Maps supported GitHub account records to safe, canonical profile and avatar identifiers.</p>
+</article><article class="item" data-search="parseContributorIdentity src/features/contributors/adapters/readGitHubContributorsAsync.ts Validates the canonical identity fields shared by API records and persisted snapshots.">
+    <h3>parseContributorIdentity</h3>
+    <p class="muted"><code>src/features/contributors/adapters/readGitHubContributorsAsync.ts:106:1</code></p>
+    <p>Validates the canonical identity fields shared by API records and persisted snapshots.</p>
+</article><article class="item" data-search="readContributorSnapshotAsync src/features/contributors/adapters/readGitHubContributorsAsync.ts Reads a prior generated snapshot only when every stored identity remains valid.">
+    <h3>readContributorSnapshotAsync</h3>
+    <p class="muted"><code>src/features/contributors/adapters/readGitHubContributorsAsync.ts:121:1</code></p>
+    <p>Reads a prior generated snapshot only when every stored identity remains valid.</p>
+</article><article class="item" data-search="formatUnavailableDiagnostic src/features/contributors/adapters/readGitHubContributorsAsync.ts Produces a credential-free warning that explains whether a verified snapshot was retained.">
+    <h3>formatUnavailableDiagnostic</h3>
+    <p class="muted"><code>src/features/contributors/adapters/readGitHubContributorsAsync.ts:140:1</code></p>
+    <p>Produces a credential-free warning that explains whether a verified snapshot was retained.</p>
+</article><article class="item" data-search="formatRetryWindow src/features/contributors/adapters/readGitHubContributorsAsync.ts Converts GitHub retry headers into an actionable delay without exposing credentials.">
+    <h3>formatRetryWindow</h3>
+    <p class="muted"><code>src/features/contributors/adapters/readGitHubContributorsAsync.ts:159:1</code></p>
+    <p>Converts GitHub retry headers into an actionable delay without exposing credentials.</p>
 </article>
     </section>
   </section><section id="view-src-features-productdocumentation-adapters-readproductdocumentationasync-ts" class="view" data-view="src/features/productDocumentation/adapters/readProductDocumentationAsync.ts" hidden>
