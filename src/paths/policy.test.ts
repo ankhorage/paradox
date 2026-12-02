@@ -4,6 +4,7 @@ import { join } from 'node:path';
 
 import { afterEach, expect, test } from 'bun:test';
 
+import type { ParadoxConfig } from '../types/config.js';
 import {
   findParadoxConfigFile,
   loadParadoxConfig,
@@ -23,7 +24,7 @@ afterEach(async () => {
 test('discovers and validates a JSON config with the complete supported shape', async () => {
   const target = await createTarget();
   const configPath = join(target, 'paradox.config.json');
-  const config = {
+  const config: ParadoxConfig = {
     $schema: 'https://unpkg.com/@ankhorage/paradox@latest/schema/paradox.config.schema.json',
     mode: 'write',
     collaborators: false,
