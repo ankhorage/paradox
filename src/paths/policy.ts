@@ -76,10 +76,9 @@ function parseJsonConfiguration(contents: string, configFilePath: string): unkno
     return JSON.parse(contents) as unknown;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    throw new Error(
-      'Invalid JSON in Paradox config "' + configFilePath + '": ' + message,
-      { cause: error },
-    );
+    throw new Error('Invalid JSON in Paradox config "' + configFilePath + '": ' + message, {
+      cause: error,
+    });
   }
 }
 
