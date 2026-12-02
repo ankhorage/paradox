@@ -75,6 +75,14 @@ test('rejects values that do not match the config type', async () => {
   await expectRejectedWithAsync(loadParadoxConfig(configPath), configPath + '.output.dir');
 });
 
+test('rejects non-string package entrypoints', async () => {
+  const target = await createTarget();
+  const configPath = join(target, 'paradox.config.json');
+  await writeFile(configPath, JSON.stringify({ package: { entrypoints: ['src/index.ts', 42] } }));
+
+  await expectRejectedWithAsync(loadParadoxConfig(configPath), configPath + '.package.entrypoints');
+});
+
 test('rejects multiple config files in one directory', async () => {
   const target = await createTarget();
   await writeFile(join(target, 'paradox.config.json'), '{}');
