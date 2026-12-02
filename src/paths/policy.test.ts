@@ -4,8 +4,8 @@ import { join } from 'node:path';
 
 import { afterEach, expect, test } from 'bun:test';
 
-import { findParadoxConfigFile, loadParadoxConfig, resolveOutputRoot } from './policy.js';
 import type { ParadoxConfig } from '../types/config.js';
+import { findParadoxConfigFile, loadParadoxConfig, resolveOutputRoot } from './policy.js';
 
 const temporaryDirectories: string[] = [];
 
