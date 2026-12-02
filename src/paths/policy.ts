@@ -2,8 +2,8 @@ import { access, readFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, normalize, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { isRecord } from '@ankhorage/utility/object';
 import { toPortablePath } from '@ankhorage/utility/node/path';
+import { isRecord, readOwnProperty } from '@ankhorage/utility/object';
 
 import type { ParadoxConfig } from '../types/config.js';
 
@@ -76,7 +76,10 @@ function parseJsonConfiguration(contents: string, configFilePath: string): unkno
     return JSON.parse(contents) as unknown;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    throw new Error('Invalid JSON in Paradox config "' + configFilePath + '": ' + message);
+    throw new Error(
+      'Invalid JSON in Paradox config "' + configFilePath + '": ' + message,
+      { cause: error },
+    );
   }
 }
 
@@ -93,21 +96,18 @@ function assertValidJsonParadoxConfig(
     configFilePath,
   );
   assertOptionalString(value, '$schema', configFilePath);
+  const { mode, collaborators, donation, docs, package: packageConfig, output } = value;
 
-  if (value.mode !== undefined && value.mode !== 'safe' && value.mode !== 'write') {
+  if (mode !== undefined && mode !== 'safe' && mode !== 'write') {
     throw new Error(
-      'Invalid Paradox config "' +
-        configFilePath +
-        '.mode": expected "safe" or "write".',
+      'Invalid Paradox config "' + configFilePath + '.mode": expected "safe" or "write".',
     );
   }
-  if (value.collaborators !== undefined && typeof value.collaborators !== 'boolean') {
+  if (collaborators !== undefined && typeof collaborators !== 'boolean') {
     throw new Error(
       'Invalid Paradox config "' + configFilePath + '.collaborators": expected a boolean.',
     );
   }
-
-  const donation = value.donation;
   if (donation !== undefined && donation !== false) {
     assertConfigRecord(donation, ['account'], configFilePath + '.donation');
     if (typeof donation.account !== 'string') {
@@ -117,7 +117,6 @@ function assertValidJsonParadoxConfig(
     }
   }
 
-  const docs = value.docs;
   if (docs !== undefined) {
     assertConfigRecord(docs, ['title', 'description', 'productSource'], configFilePath + '.docs');
     assertOptionalString(docs, 'title', configFilePath + '.docs');
@@ -125,14 +124,12 @@ function assertValidJsonParadoxConfig(
     assertOptionalString(docs, 'productSource', configFilePath + '.docs');
   }
 
-  const packageConfig = value.package;
   if (packageConfig !== undefined) {
     assertConfigRecord(packageConfig, ['root', 'entrypoints'], configFilePath + '.package');
     assertOptionalString(packageConfig, 'root', configFilePath + '.package');
     assertOptionalStringArray(packageConfig, 'entrypoints', configFilePath + '.package');
   }
 
-  const output = value.output;
   if (output !== undefined) {
     assertConfigRecord(output, ['dir'], configFilePath + '.output');
     assertOptionalString(output, 'dir', configFilePath + '.output');
@@ -154,11 +151,7 @@ function assertConfigRecord(
   const unknownProperty = Object.keys(value).find((property) => !allowedKeys.includes(property));
   if (unknownProperty !== undefined) {
     throw new Error(
-      'Invalid Paradox config "' +
-        configPath +
-        '.' +
-        unknownProperty +
-        '": unknown property.',
+      'Invalid Paradox config "' + configPath + '.' + unknownProperty + '": unknown property.',
     );
   }
 }
@@ -171,7 +164,8 @@ function assertOptionalString(
   property: string,
   configPath: string,
 ): void {
-  if (record[property] !== undefined && typeof record[property] !== 'string') {
+  const value = readOwnProperty(record, property);
+  if (value !== undefined && typeof value !== 'string') {
     throw new Error(
       'Invalid Paradox config "' + configPath + '.' + property + '": expected a string.',
     );
@@ -186,17 +180,13 @@ function assertOptionalStringArray(
   property: string,
   configPath: string,
 ): void {
-  const value = record[property];
+  const value = readOwnProperty(record, property);
   if (
     value !== undefined &&
     (!Array.isArray(value) || value.some((entry) => typeof entry !== 'string'))
   ) {
     throw new Error(
-      'Invalid Paradox config "' +
-        configPath +
-        '.' +
-        property +
-        '": expected an array of strings.',
+      'Invalid Paradox config "' + configPath + '.' + property + '": expected an array of strings.',
     );
   }
 }
