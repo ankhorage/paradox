@@ -39,13 +39,15 @@
       "types": "./dist/capabilities/index.d.ts",
       "import": "./dist/capabilities/index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./config-schema": "./schema/paradox.config.schema.json"
   },
   "files": [
     "dist",
     "README.md",
     "CHANGELOG.md",
-    "LICENSE"
+    "LICENSE",
+    "schema"
   ],
   "bin": {
     "paradox": "./dist/cli/standalone.js"

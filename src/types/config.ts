@@ -1,12 +1,16 @@
 /***
  * @title Configuration
  *
- * Configures Paradox documentation generation for a package.
+ * Configures Paradox documentation generation for a package. This shape is accepted from a
+ * validated `paradox.config.json` file or an existing TypeScript configuration module.
  *
  * @config
  * @readme
  */
 export interface ParadoxConfig {
+  /** Published JSON Schema URL used by editors to validate this configuration file. */
+  $schema?: string;
+
   mode?: 'safe' | 'write';
 
   /** Enables linked GitHub contributor avatars in the generated README (enabled by default). */

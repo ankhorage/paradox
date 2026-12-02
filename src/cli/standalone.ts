@@ -27,7 +27,7 @@ async function main(): Promise<void> {
   const configFilePath = await findParadoxConfigFile(cwd);
   if (!configFilePath) {
     throw new Error(
-      `Unable to find Paradox config. Looked for paradox.config.{ts,js,mjs,cjs} by searching upward from: ${cwd}`,
+      `Unable to find Paradox config. Looked for paradox.config.{json,ts,js,mjs,cjs} by searching upward from: ${cwd}`,
     );
   }
 
