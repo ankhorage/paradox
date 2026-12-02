@@ -9,6 +9,8 @@ import { defineParadoxConfig } from '../../src/index.js';
  *
  * README-promoted usage provides an explicit `@title` and non-empty prose. Code always comes from
  * real source declarations rather than duplicated code blocks inside Paradox comments.
+ * The `paradox.config.json` beside this file demonstrates declarative configuration with editor
+ * validation from the published JSON Schema and generated output in `docs/`.
  *
  * @usage
  * @readme

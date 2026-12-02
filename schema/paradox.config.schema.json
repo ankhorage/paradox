@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unpkg.com/@ankhorage/paradox@latest/schema/paradox.config.schema.json",
+  "title": "Paradox configuration",
+  "description": "Configuration accepted by the Paradox documentation generator.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri",
+      "description": "Published Paradox configuration schema URL."
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "safe",
+        "write"
+      ],
+      "description": "Controls whether generated documentation is written."
+    },
+    "collaborators": {
+      "type": "boolean",
+      "description": "Enables linked GitHub contributor avatars in the generated README."
+    },
+    "donation": {
+      "oneOf": [
+        {
+          "type": "boolean",
+          "const": false
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "account"
+          ],
+          "properties": {
+            "account": {
+              "type": "string",
+              "description": "GitHub Sponsors account login."
+            }
+          }
+        }
+      ]
+    },
+    "docs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "productSource": {
+          "type": "string"
+        }
+      }
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "root": {
+          "type": "string"
+        },
+        "entrypoints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dir": {
+          "type": "string",
+          "description": "Generated documentation directory, relative to the package root."
+        }
+      }
+    }
+  }
+}
