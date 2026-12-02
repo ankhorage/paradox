@@ -1,8 +1,8 @@
 import { access, readFile } from 'node:fs/promises';
-import { isRecord } from '@ankhorage/utility/object';
 import { dirname, isAbsolute, join, normalize, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { isRecord } from '@ankhorage/utility/object';
 import { toPortablePath } from '@ankhorage/utility/node/path';
 
 import type { ParadoxConfig } from '../types/config.js';
@@ -95,10 +95,16 @@ function assertValidJsonParadoxConfig(
   assertOptionalString(value, '$schema', configFilePath);
 
   if (value.mode !== undefined && value.mode !== 'safe' && value.mode !== 'write') {
-    throw new Error('Invalid Paradox config "' + configFilePath + '.mode": expected "safe" or "write".');
+    throw new Error(
+      'Invalid Paradox config "' +
+        configFilePath +
+        '.mode": expected "safe" or "write".',
+    );
   }
   if (value.collaborators !== undefined && typeof value.collaborators !== 'boolean') {
-    throw new Error('Invalid Paradox config "' + configFilePath + '.collaborators": expected a boolean.');
+    throw new Error(
+      'Invalid Paradox config "' + configFilePath + '.collaborators": expected a boolean.',
+    );
   }
 
   const donation = value.donation;
@@ -186,7 +192,11 @@ function assertOptionalStringArray(
     (!Array.isArray(value) || value.some((entry) => typeof entry !== 'string'))
   ) {
     throw new Error(
-      'Invalid Paradox config "' + configPath + '.' + property + '": expected an array of strings.',
+      'Invalid Paradox config "' +
+        configPath +
+        '.' +
+        property +
+        '": expected an array of strings.',
     );
   }
 }

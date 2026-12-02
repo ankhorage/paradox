@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -14,7 +14,9 @@ const temporaryDirectories: string[] = [];
 
 afterEach(async () => {
   await Promise.all(
-    temporaryDirectories.splice(0).map((directory) => rm(directory, { force: true, recursive: true })),
+    temporaryDirectories
+      .splice(0)
+      .map((directory) => rm(directory, { force: true, recursive: true })),
   );
 });
 
@@ -26,7 +28,11 @@ test('discovers and validates a JSON config with the complete supported shape', 
     mode: 'write',
     collaborators: false,
     donation: { account: 'ankhorage' },
-    docs: { title: 'Product docs', description: 'Product documentation', productSource: 'product-docs' },
+    docs: {
+      title: 'Product docs',
+      description: 'Product documentation',
+      productSource: 'product-docs',
+    },
     package: { root: '.', entrypoints: ['src/index.ts'] },
     output: { dir: 'docs' },
   };
@@ -47,7 +53,15 @@ test('reports strict JSON syntax errors with the config path', async () => {
   );
 });
 
-test('rejects unknown root and nested properties', async () => {
+test('rejects unknown root properties', async () => {
+  const target = await createTarget();
+  const configPath = join(target, 'paradox.config.json');
+  await writeFile(configPath, JSON.stringify({ unknown: true }));
+
+  await expect(loadParadoxConfig(configPath)).rejects.toThrow(configPath + '.unknown');
+});
+
+test('rejects unknown nested properties', async () => {
   const target = await createTarget();
   const configPath = join(target, 'paradox.config.json');
   await writeFile(configPath, JSON.stringify({ docs: { unknown: true } }));
