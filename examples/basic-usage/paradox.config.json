@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/@ankhorage/paradox@latest/schema/paradox.config.schema.json",
+  "mode": "safe",
+  "collaborators": false,
+  "package": {
+    "root": "../.."
+  },
+  "output": {
+    "dir": "docs"
+  }
+}
