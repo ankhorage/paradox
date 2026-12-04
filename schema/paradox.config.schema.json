@@ -13,10 +13,7 @@
     },
     "mode": {
       "type": "string",
-      "enum": [
-        "safe",
-        "write"
-      ],
+      "enum": ["safe", "write"],
       "description": "Controls whether generated documentation is written."
     },
     "collaborators": {
@@ -32,9 +29,7 @@
         {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "account"
-          ],
+          "required": ["account"],
           "properties": {
             "account": {
               "type": "string",
