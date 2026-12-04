@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.6.2",
+      "value": "v0.7.0",
       "color": "cb3837"
     },
     {
@@ -72,7 +72,7 @@
     {
       "area": "examples",
       "title": "Basic Usage",
-      "description": "Paradox generates documentation from the canonical package structure. Usage documentation lives\nonly below `examples/**` or `src/cli/**`. A repository may contain multiple `@usage`\nexamples, but exactly one example below `examples/**` is promoted into README with `@readme`.\n\nREADME-promoted usage provides an explicit `@title` and non-empty prose. Code always comes from\nreal source declarations rather than duplicated code blocks inside Paradox comments.",
+      "description": "Paradox generates documentation from the canonical package structure. Usage documentation lives\nonly below `examples/**` or `src/cli/**`. A repository may contain multiple `@usage`\nexamples, but exactly one example below `examples/**` is promoted into README with `@readme`.\n\nREADME-promoted usage provides an explicit `@title` and non-empty prose. Code always comes from\nreal source declarations rather than duplicated code blocks inside Paradox comments.\nThe `paradox.config.json` beside this file demonstrates declarative configuration with editor\nvalidation from the published JSON Schema and generated output in `docs/`.",
       "language": "ts",
       "code": "export const basicConfig = defineParadoxConfig({\n  mode: 'safe',\n});",
       "sourcePath": "examples/basic-usage/index.ts",
@@ -97,11 +97,17 @@
   "config": {
     "exportName": "ParadoxConfig",
     "title": "Configuration",
-    "description": "Configures Paradox documentation generation for a package.",
+    "description": "Configures Paradox documentation generation for a package. This shape is accepted from a\nvalidated `paradox.config.json` file or an existing TypeScript configuration module.",
     "isReadme": true,
     "see": [],
     "security": [],
     "members": [
+      {
+        "name": "$schema",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "mode",
         "type": "'safe' | 'write' | undefined",
@@ -757,6 +763,15 @@
       ]
     },
     {
+      "path": "src/paths/policy.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/paths/policy.ts",
+        "src/types/config.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/paths/policy.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1102,7 +1117,7 @@
     {
       "name": "ParadoxConfig",
       "title": "Configuration",
-      "description": "Configures Paradox documentation generation for a package.",
+      "description": "Configures Paradox documentation generation for a package. This shape is accepted from a\nvalidated `paradox.config.json` file or an existing TypeScript configuration module.",
       "isReadme": true,
       "see": [],
       "security": [],
@@ -1110,7 +1125,7 @@
       "modulePath": "src/types/config.ts",
       "sourceLocation": {
         "filePath": "src/types/config.ts",
-        "line": 9,
+        "line": 10,
         "column": 1
       },
       "exportPaths": [
@@ -1119,6 +1134,13 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [
+        {
+          "name": "$schema",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "collaborators",
           "kind": "property",
@@ -3478,24 +3500,112 @@
       }
     },
     {
+      "name": "expectRejectedWithAsync",
+      "description": "Asserts that an asynchronous operation rejects with a message containing the expected text.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/paths/policy.test.ts",
+        "line": 115,
+        "column": 1
+      }
+    },
+    {
+      "name": "createTarget",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/paths/policy.test.ts",
+        "line": 128,
+        "column": 1
+      }
+    },
+    {
       "name": "findParadoxConfigFile",
-      "description": "Searches upward from a start directory until it finds a supported Paradox config file.",
+      "description": "Searches upward from a start directory until it finds one supported Paradox config file.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/paths/policy.ts",
-        "line": 19,
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "findConfigInDirectoryAsync",
+      "description": "Finds the single supported config file in one directory and rejects ambiguous configuration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/paths/policy.ts",
+        "line": 33,
         "column": 1
       }
     },
     {
       "name": "loadParadoxConfig",
-      "description": "Loads a Paradox config module and returns its default export or an empty config.",
+      "description": "Loads a JSON config with validation or a module config through its existing default export.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/paths/policy.ts",
-        "line": 44,
+        "line": 59,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseJsonConfiguration",
+      "description": "Parses strict JSON and includes the config path in syntax errors.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/paths/policy.ts",
+        "line": 74,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertValidJsonParadoxConfig",
+      "description": "Validates every supported JSON config field and rejects unknown properties.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/paths/policy.ts",
+        "line": 88,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertConfigRecord",
+      "description": "Narrows a config object and reports unsupported properties at their exact path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/paths/policy.ts",
+        "line": 141,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertOptionalString",
+      "description": "Validates an optional string property in a JSON config object.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/paths/policy.ts",
+        "line": 161,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertOptionalStringArray",
+      "description": "Validates an optional array containing only string values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/paths/policy.ts",
+        "line": 177,
         "column": 1
       }
     },
@@ -3506,7 +3616,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/paths/policy.ts",
-        "line": 53,
+        "line": 196,
         "column": 1
       }
     },
@@ -3517,7 +3627,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/paths/policy.ts",
-        "line": 75,
+        "line": 218,
         "column": 1
       }
     },
@@ -3528,7 +3638,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/paths/policy.ts",
-        "line": 95,
+        "line": 238,
         "column": 1
       }
     },
@@ -3539,7 +3649,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/paths/policy.ts",
-        "line": 107,
+        "line": 250,
         "column": 1
       }
     },
@@ -3550,7 +3660,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/paths/policy.ts",
-        "line": 116,
+        "line": 259,
         "column": 1
       }
     },
@@ -3561,7 +3671,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/paths/policy.ts",
-        "line": 143,
+        "line": 286,
         "column": 1
       }
     },
@@ -3572,7 +3682,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/paths/policy.ts",
-        "line": 151,
+        "line": 294,
         "column": 1
       }
     },
@@ -4904,6 +5014,16 @@
         "fromPath": "src/model/buildModel.ts",
         "toPath": "src/model/types.ts",
         "sourcePath": "src/model/buildModel.ts"
+      },
+      {
+        "fromPath": "src/paths/policy.test.ts",
+        "toPath": "src/types/config.ts",
+        "sourcePath": "src/paths/policy.test.ts"
+      },
+      {
+        "fromPath": "src/paths/policy.test.ts",
+        "toPath": "src/paths/policy.ts",
+        "sourcePath": "src/paths/policy.test.ts"
       },
       {
         "fromPath": "src/paths/policy.ts",
@@ -6290,9 +6410,105 @@
         "sourcePath": "src/model/buildModel.ts"
       },
       {
+        "fromSymbol": "src/paths/policy.test.ts",
+        "toSymbol": "afterEach",
+        "callExpression": "afterEach",
+        "sourcePath": "src/paths/policy.test.ts"
+      },
+      {
+        "fromSymbol": "src/paths/policy.test.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/paths/policy.test.ts"
+      },
+      {
+        "fromSymbol": "src/paths/policy.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/paths/policy.test.ts"
+      },
+      {
+        "fromSymbol": "src/paths/policy.test.ts",
+        "toSymbol": "createTarget",
+        "callExpression": "createTarget",
+        "sourcePath": "src/paths/policy.test.ts"
+      },
+      {
+        "fromSymbol": "src/paths/policy.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/paths/policy.test.ts"
+      },
+      {
+        "fromSymbol": "src/paths/policy.test.ts",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/paths/policy.test.ts"
+      },
+      {
+        "fromSymbol": "src/paths/policy.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/paths/policy.test.ts"
+      },
+      {
+        "fromSymbol": "src/paths/policy.test.ts",
+        "toSymbol": "findParadoxConfigFile",
+        "callExpression": "findParadoxConfigFile",
+        "sourcePath": "src/paths/policy.test.ts"
+      },
+      {
+        "fromSymbol": "src/paths/policy.test.ts",
+        "toSymbol": "loadParadoxConfig",
+        "callExpression": "loadParadoxConfig",
+        "sourcePath": "src/paths/policy.test.ts"
+      },
+      {
+        "fromSymbol": "src/paths/policy.test.ts",
+        "toSymbol": "expectRejectedWithAsync",
+        "callExpression": "expectRejectedWithAsync",
+        "sourcePath": "src/paths/policy.test.ts"
+      },
+      {
+        "fromSymbol": "src/paths/policy.test.ts",
+        "toSymbol": "resolveOutputRoot",
+        "callExpression": "resolveOutputRoot",
+        "sourcePath": "src/paths/policy.test.ts"
+      },
+      {
+        "fromSymbol": "expectRejectedWithAsync",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/paths/policy.test.ts"
+      },
+      {
+        "fromSymbol": "createTarget",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "src/paths/policy.test.ts"
+      },
+      {
+        "fromSymbol": "createTarget",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/paths/policy.test.ts"
+      },
+      {
+        "fromSymbol": "createTarget",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "src/paths/policy.test.ts"
+      },
+      {
         "fromSymbol": "findParadoxConfigFile",
         "toSymbol": "resolve",
         "callExpression": "resolve",
+        "sourcePath": "src/paths/policy.ts"
+      },
+      {
+        "fromSymbol": "findParadoxConfigFile",
+        "toSymbol": "findConfigInDirectoryAsync",
+        "callExpression": "findConfigInDirectoryAsync",
         "sourcePath": "src/paths/policy.ts"
       },
       {
@@ -6303,20 +6519,80 @@
       },
       {
         "fromSymbol": "findParadoxConfigFile",
+        "toSymbol": "findParadoxConfigFile",
+        "callExpression": "findParadoxConfigFile",
+        "sourcePath": "src/paths/policy.ts"
+      },
+      {
+        "fromSymbol": "src/paths/policy.ts",
         "toSymbol": "join",
         "callExpression": "join",
         "sourcePath": "src/paths/policy.ts"
       },
       {
-        "fromSymbol": "findParadoxConfigFile",
+        "fromSymbol": "src/paths/policy.ts",
         "toSymbol": "pathExists",
         "callExpression": "pathExists",
         "sourcePath": "src/paths/policy.ts"
       },
       {
         "fromSymbol": "loadParadoxConfig",
+        "toSymbol": "parseJsonConfiguration",
+        "callExpression": "parseJsonConfiguration",
+        "sourcePath": "src/paths/policy.ts"
+      },
+      {
+        "fromSymbol": "loadParadoxConfig",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/paths/policy.ts"
+      },
+      {
+        "fromSymbol": "loadParadoxConfig",
+        "toSymbol": "assertValidJsonParadoxConfig",
+        "callExpression": "assertValidJsonParadoxConfig",
+        "sourcePath": "src/paths/policy.ts"
+      },
+      {
+        "fromSymbol": "loadParadoxConfig",
         "toSymbol": "pathToFileURL",
         "callExpression": "pathToFileURL",
+        "sourcePath": "src/paths/policy.ts"
+      },
+      {
+        "fromSymbol": "assertValidJsonParadoxConfig",
+        "toSymbol": "assertConfigRecord",
+        "callExpression": "assertConfigRecord",
+        "sourcePath": "src/paths/policy.ts"
+      },
+      {
+        "fromSymbol": "assertValidJsonParadoxConfig",
+        "toSymbol": "assertOptionalString",
+        "callExpression": "assertOptionalString",
+        "sourcePath": "src/paths/policy.ts"
+      },
+      {
+        "fromSymbol": "assertValidJsonParadoxConfig",
+        "toSymbol": "assertOptionalStringArray",
+        "callExpression": "assertOptionalStringArray",
+        "sourcePath": "src/paths/policy.ts"
+      },
+      {
+        "fromSymbol": "assertConfigRecord",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/paths/policy.ts"
+      },
+      {
+        "fromSymbol": "assertOptionalString",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/paths/policy.ts"
+      },
+      {
+        "fromSymbol": "assertOptionalStringArray",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
         "sourcePath": "src/paths/policy.ts"
       },
       {

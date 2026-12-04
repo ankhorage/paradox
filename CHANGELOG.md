@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0
+
+### Minor Changes
+
+- 091ad9d: Support validated `paradox.config.json` files and publish the configuration JSON Schema.
+
 ## 0.6.2
 
 ### Patch Changes

@@ -62,14 +62,16 @@ Symbol: `ParadoxConfig`
 
 Kind: `type`
 Module: `src/types/config.ts`
-Source: `src/types/config.ts:9:1`
+Source: `src/types/config.ts:10:1`
 
-Configures Paradox documentation generation for a package.
+Configures Paradox documentation generation for a package. This shape is accepted from a
+validated `paradox.config.json` file or an existing TypeScript configuration module.
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| $schema | property | `string \| undefined` | no |  |
 | collaborators | property | `boolean \| undefined` | no |  |
 | docs | property | `{ title?: string; description?: string; productSource?: string; } \| undefined` | no |  |
 | donation | property | `false \| { account: string; } \| undefined` | no |  |

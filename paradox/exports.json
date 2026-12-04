@@ -156,7 +156,7 @@
   {
     "name": "ParadoxConfig",
     "title": "Configuration",
-    "description": "Configures Paradox documentation generation for a package.",
+    "description": "Configures Paradox documentation generation for a package. This shape is accepted from a\nvalidated `paradox.config.json` file or an existing TypeScript configuration module.",
     "isReadme": true,
     "see": [],
     "security": [],
@@ -164,7 +164,7 @@
     "modulePath": "src/types/config.ts",
     "sourceLocation": {
       "filePath": "src/types/config.ts",
-      "line": 9,
+      "line": 10,
       "column": 1
     },
     "exportPaths": [
@@ -173,6 +173,13 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [
+      {
+        "name": "$schema",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "collaborators",
         "kind": "property",

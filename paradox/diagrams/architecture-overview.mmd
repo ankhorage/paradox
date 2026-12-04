@@ -214,6 +214,10 @@ graph TD
   module_src_packageMetadata_test_ts --> module_src_packageMetadata_ts
   module_src_packageMetadata_ts["src/packageMetadata.ts"]
   package__ankhorage_paradox -.-> module_src_packageMetadata_ts
+  module_src_paths_policy_test_ts["src/paths/policy.test.ts"]
+  package__ankhorage_paradox -.-> module_src_paths_policy_test_ts
+  module_src_paths_policy_test_ts --> module_src_paths_policy_ts
+  module_src_paths_policy_test_ts --> module_src_types_config_ts
   module_src_paths_policy_ts["src/paths/policy.ts"]
   package__ankhorage_paradox -.-> module_src_paths_policy_ts
   module_src_paths_policy_ts --> module_src_types_config_ts

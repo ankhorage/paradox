@@ -338,9 +338,14 @@
       <small>4 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/paths/policy.test.ts">
+      src/paths/policy.test.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/paths/policy.ts">
       src/paths/policy.ts
-      <small>9 functions</small>
+      <small>15 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/render/render.ts">
@@ -409,7 +414,7 @@
       <div class="summary">
         <div><strong>8</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>71</strong><span class="muted">modules</span></div>
+        <div><strong>72</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -418,13 +423,13 @@
       </ul>
     </section>
 
-    <section class="panel" data-search="usage ankh docs --help Basic Usage Paradox generates documentation from the canonical package structure. Usage documentation lives&#10;only below `examples/**` or `src/cli/**`. A repository may contain multiple `@usage`&#10;examples, but exactly one example below `examples/**` is promoted into README with `@readme`.&#10;&#10;README-promoted usage provides an explicit `@title` and non-empty prose. Code always comes from&#10;real source declarations rather than duplicated code blocks inside Paradox comments. examples/basic-usage/index.ts CLI Exposes the Paradox command provider through the canonical Ankhorage CLI surface. src/cli/index.ts">
+    <section class="panel" data-search="usage ankh docs --help Basic Usage Paradox generates documentation from the canonical package structure. Usage documentation lives&#10;only below `examples/**` or `src/cli/**`. A repository may contain multiple `@usage`&#10;examples, but exactly one example below `examples/**` is promoted into README with `@readme`.&#10;&#10;README-promoted usage provides an explicit `@title` and non-empty prose. Code always comes from&#10;real source declarations rather than duplicated code blocks inside Paradox comments.&#10;The `paradox.config.json` beside this file demonstrates declarative configuration with editor&#10;validation from the published JSON Schema and generated output in `docs/`. examples/basic-usage/index.ts CLI Exposes the Paradox command provider through the canonical Ankhorage CLI surface. src/cli/index.ts">
     <h2>Usage</h2>
     <article class="item">
       <h3>CLI</h3>
       <pre>ankh docs --help</pre>
     </article>
-    <article class="item" data-search="Basic Usage Paradox generates documentation from the canonical package structure. Usage documentation lives&#10;only below `examples/**` or `src/cli/**`. A repository may contain multiple `@usage`&#10;examples, but exactly one example below `examples/**` is promoted into README with `@readme`.&#10;&#10;README-promoted usage provides an explicit `@title` and non-empty prose. Code always comes from&#10;real source declarations rather than duplicated code blocks inside Paradox comments. examples/basic-usage/index.ts">
+    <article class="item" data-search="Basic Usage Paradox generates documentation from the canonical package structure. Usage documentation lives&#10;only below `examples/**` or `src/cli/**`. A repository may contain multiple `@usage`&#10;examples, but exactly one example below `examples/**` is promoted into README with `@readme`.&#10;&#10;README-promoted usage provides an explicit `@title` and non-empty prose. Code always comes from&#10;real source declarations rather than duplicated code blocks inside Paradox comments.&#10;The `paradox.config.json` beside this file demonstrates declarative configuration with editor&#10;validation from the published JSON Schema and generated output in `docs/`. examples/basic-usage/index.ts">
     <h3>Basic Usage</h3>
     <p class="muted"><code>examples/basic-usage/index.ts</code></p>
     <p>Paradox generates documentation from the canonical package structure. Usage documentation lives
@@ -432,7 +437,9 @@ only below `examples/**` or `src/cli/**`. A repository may contain multiple `@us
 examples, but exactly one example below `examples/**` is promoted into README with `@readme`.
 
 README-promoted usage provides an explicit `@title` and non-empty prose. Code always comes from
-real source declarations rather than duplicated code blocks inside Paradox comments.</p>
+real source declarations rather than duplicated code blocks inside Paradox comments.
+The `paradox.config.json` beside this file demonstrates declarative configuration with editor
+validation from the published JSON Schema and generated output in `docs/`.</p>
     
     <pre>export const basicConfig = defineParadoxConfig({
   mode: &#39;safe&#39;,
@@ -723,6 +730,11 @@ real source declarations rather than duplicated code blocks inside Paradox comme
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>packageMetadata</code></p>
+  </article><article class="item" data-search="src/paths/policy.test.ts src/paths/policy.ts src/types/config.ts">
+    <h3>src/paths/policy.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/paths/policy.ts</code>, <code>src/types/config.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/paths/policy.ts src/types/config.ts findParadoxConfigFile loadParadoxConfig resolveOutputRoot resolvePackageRoot">
     <h3>src/paths/policy.ts</h3>
     <p class="muted">Referenced module</p>
@@ -937,11 +949,12 @@ real source declarations rather than duplicated code blocks inside Paradox comme
             </section>
             <section>
               <h3>src/types/config.ts</h3>
-              <article class="item" id="symbol-paradoxconfig" data-search="ParadoxConfig Configuration type src/types/config.ts Configures Paradox documentation generation for a package.">
+              <article class="item" id="symbol-paradoxconfig" data-search="ParadoxConfig Configuration type src/types/config.ts Configures Paradox documentation generation for a package. This shape is accepted from a&#10;validated `paradox.config.json` file or an existing TypeScript configuration module.">
     <h4>Configuration</h4>
     <p class="muted">Symbol: <code>ParadoxConfig</code></p>
-    <p class="muted">type • <code>src/types/config.ts:9:1</code></p>
-    <p>Configures Paradox documentation generation for a package.</p>
+    <p class="muted">type • <code>src/types/config.ts:10:1</code></p>
+    <p>Configures Paradox documentation generation for a package. This shape is accepted from a
+validated `paradox.config.json` file or an existing TypeScript configuration module.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
@@ -950,6 +963,12 @@ real source declarations rather than duplicated code blocks inside Paradox comme
     <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
     <tbody>
       <tr>
+            <td><code>$schema</code></td>
+            <td>property</td>
+            <td><code>string | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
             <td><code>collaborators</code></td>
             <td>property</td>
             <td><code>boolean | undefined</code></td>
@@ -1216,6 +1235,10 @@ real source declarations rather than duplicated code blocks inside Paradox comme
   module_src_packageMetadata_test_ts --&gt; module_src_packageMetadata_ts
   module_src_packageMetadata_ts[&quot;src/packageMetadata.ts&quot;]
   package__ankhorage_paradox -.-&gt; module_src_packageMetadata_ts
+  module_src_paths_policy_test_ts[&quot;src/paths/policy.test.ts&quot;]
+  package__ankhorage_paradox -.-&gt; module_src_paths_policy_test_ts
+  module_src_paths_policy_test_ts --&gt; module_src_paths_policy_ts
+  module_src_paths_policy_test_ts --&gt; module_src_types_config_ts
   module_src_paths_policy_ts[&quot;src/paths/policy.ts&quot;]
   package__ankhorage_paradox -.-&gt; module_src_paths_policy_ts
   module_src_paths_policy_ts --&gt; module_src_types_config_ts
@@ -1495,6 +1518,10 @@ real source declarations rather than duplicated code blocks inside Paradox comme
   module_src_packageMetadata_test_ts --&gt; module_src_packageMetadata_ts
   module_src_packageMetadata_ts[&quot;src/packageMetadata.ts&quot;]
   package__ankhorage_paradox -.-&gt; module_src_packageMetadata_ts
+  module_src_paths_policy_test_ts[&quot;src/paths/policy.test.ts&quot;]
+  package__ankhorage_paradox -.-&gt; module_src_paths_policy_test_ts
+  module_src_paths_policy_test_ts --&gt; module_src_paths_policy_ts
+  module_src_paths_policy_test_ts --&gt; module_src_types_config_ts
   module_src_paths_policy_ts[&quot;src/paths/policy.ts&quot;]
   package__ankhorage_paradox -.-&gt; module_src_paths_policy_ts
   module_src_paths_policy_ts --&gt; module_src_types_config_ts
@@ -1616,6 +1643,7 @@ real source declarations rather than duplicated code blocks inside Paradox comme
   module_src_packageMetadata_capabilities_test_ts[&quot;src/packageMetadata.capabilities.test.ts&quot;]
   module_src_packageMetadata_test_ts[&quot;src/packageMetadata.test.ts&quot;]
   module_src_packageMetadata_ts[&quot;src/packageMetadata.ts&quot;]
+  module_src_paths_policy_test_ts[&quot;src/paths/policy.test.ts&quot;]
   module_src_paths_policy_ts[&quot;src/paths/policy.ts&quot;]
   module_src_render_render_ts[&quot;src/render/render.ts&quot;]
   module_src_render_renderers_badges_ts[&quot;src/render/renderers/badges.ts&quot;]
@@ -1735,6 +1763,8 @@ real source declarations rather than duplicated code blocks inside Paradox comme
   module_src_model_buildModel_ts --&gt; module_src_model_types_ts
   module_src_packageMetadata_capabilities_test_ts --&gt; module_src_packageMetadata_ts
   module_src_packageMetadata_test_ts --&gt; module_src_packageMetadata_ts
+  module_src_paths_policy_test_ts --&gt; module_src_paths_policy_ts
+  module_src_paths_policy_test_ts --&gt; module_src_types_config_ts
   module_src_paths_policy_ts --&gt; module_src_types_config_ts
   module_src_render_render_ts --&gt; module_src_model_types_ts
   module_src_render_render_ts --&gt; module_src_render_renderers_badges_ts
@@ -1822,6 +1852,7 @@ real source declarations rather than duplicated code blocks inside Paradox comme
   module_src_packageMetadata_capabilities_test_ts[&quot;src/packageMetadata.capabilities.test.ts&quot;]
   module_src_packageMetadata_test_ts[&quot;src/packageMetadata.test.ts&quot;]
   module_src_packageMetadata_ts[&quot;src/packageMetadata.ts&quot;]
+  module_src_paths_policy_test_ts[&quot;src/paths/policy.test.ts&quot;]
   module_src_paths_policy_ts[&quot;src/paths/policy.ts&quot;]
   module_src_render_render_ts[&quot;src/render/render.ts&quot;]
   module_src_render_renderers_badges_ts[&quot;src/render/renderers/badges.ts&quot;]
@@ -1941,6 +1972,8 @@ real source declarations rather than duplicated code blocks inside Paradox comme
   module_src_model_buildModel_ts --&gt; module_src_model_types_ts
   module_src_packageMetadata_capabilities_test_ts --&gt; module_src_packageMetadata_ts
   module_src_packageMetadata_test_ts --&gt; module_src_packageMetadata_ts
+  module_src_paths_policy_test_ts --&gt; module_src_paths_policy_ts
+  module_src_paths_policy_test_ts --&gt; module_src_types_config_ts
   module_src_paths_policy_ts --&gt; module_src_types_config_ts
   module_src_render_render_ts --&gt; module_src_model_types_ts
   module_src_render_render_ts --&gt; module_src_render_renderers_badges_ts
@@ -2030,6 +2063,7 @@ real source declarations rather than duplicated code blocks inside Paradox comme
   module_src_packageMetadata_capabilities_test_ts[&quot;src/packageMetadata.capabilities.test.ts&quot;]
   module_src_packageMetadata_test_ts[&quot;src/packageMetadata.test.ts&quot;]
   module_src_packageMetadata_ts[&quot;src/packageMetadata.ts&quot;]
+  module_src_paths_policy_test_ts[&quot;src/paths/policy.test.ts&quot;]
   module_src_paths_policy_ts[&quot;src/paths/policy.ts&quot;]
   module_src_render_render_ts[&quot;src/render/render.ts&quot;]
   module_src_render_renderers_badges_ts[&quot;src/render/renderers/badges.ts&quot;]
@@ -2122,6 +2156,7 @@ real source declarations rather than duplicated code blocks inside Paradox comme
   module_src_packageMetadata_capabilities_test_ts[&quot;src/packageMetadata.capabilities.test.ts&quot;]
   module_src_packageMetadata_test_ts[&quot;src/packageMetadata.test.ts&quot;]
   module_src_packageMetadata_ts[&quot;src/packageMetadata.ts&quot;]
+  module_src_paths_policy_test_ts[&quot;src/paths/policy.test.ts&quot;]
   module_src_paths_policy_ts[&quot;src/paths/policy.ts&quot;]
   module_src_render_render_ts[&quot;src/render/render.ts&quot;]
   module_src_render_renderers_badges_ts[&quot;src/render/renderers/badges.ts&quot;]
@@ -3301,44 +3336,81 @@ Provider failures stop generation instead of publishing an empty snapshot.</p>
     <p>Returns a copy of items sorted by their name property.</p>
 </article>
     </section>
+  </section><section id="view-src-paths-policy-test-ts" class="view" data-view="src/paths/policy.test.ts" hidden>
+    <section class="panel">
+      <h2>src/paths/policy.test.ts</h2>
+      <article class="item" data-search="expectRejectedWithAsync src/paths/policy.test.ts Asserts that an asynchronous operation rejects with a message containing the expected text.">
+    <h3>expectRejectedWithAsync</h3>
+    <p class="muted"><code>src/paths/policy.test.ts:115:1</code></p>
+    <p>Asserts that an asynchronous operation rejects with a message containing the expected text.</p>
+</article><article class="item" data-search="createTarget src/paths/policy.test.ts ">
+    <h3>createTarget</h3>
+    <p class="muted"><code>src/paths/policy.test.ts:128:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
   </section><section id="view-src-paths-policy-ts" class="view" data-view="src/paths/policy.ts" hidden>
     <section class="panel">
       <h2>src/paths/policy.ts</h2>
-      <article class="item" data-search="findParadoxConfigFile src/paths/policy.ts Searches upward from a start directory until it finds a supported Paradox config file.">
+      <article class="item" data-search="findParadoxConfigFile src/paths/policy.ts Searches upward from a start directory until it finds one supported Paradox config file.">
     <h3>findParadoxConfigFile</h3>
-    <p class="muted"><code>src/paths/policy.ts:19:1</code></p>
-    <p>Searches upward from a start directory until it finds a supported Paradox config file.</p>
-</article><article class="item" data-search="loadParadoxConfig src/paths/policy.ts Loads a Paradox config module and returns its default export or an empty config.">
+    <p class="muted"><code>src/paths/policy.ts:21:1</code></p>
+    <p>Searches upward from a start directory until it finds one supported Paradox config file.</p>
+</article><article class="item" data-search="findConfigInDirectoryAsync src/paths/policy.ts Finds the single supported config file in one directory and rejects ambiguous configuration.">
+    <h3>findConfigInDirectoryAsync</h3>
+    <p class="muted"><code>src/paths/policy.ts:33:1</code></p>
+    <p>Finds the single supported config file in one directory and rejects ambiguous configuration.</p>
+</article><article class="item" data-search="loadParadoxConfig src/paths/policy.ts Loads a JSON config with validation or a module config through its existing default export.">
     <h3>loadParadoxConfig</h3>
-    <p class="muted"><code>src/paths/policy.ts:44:1</code></p>
-    <p>Loads a Paradox config module and returns its default export or an empty config.</p>
+    <p class="muted"><code>src/paths/policy.ts:59:1</code></p>
+    <p>Loads a JSON config with validation or a module config through its existing default export.</p>
+</article><article class="item" data-search="parseJsonConfiguration src/paths/policy.ts Parses strict JSON and includes the config path in syntax errors.">
+    <h3>parseJsonConfiguration</h3>
+    <p class="muted"><code>src/paths/policy.ts:74:1</code></p>
+    <p>Parses strict JSON and includes the config path in syntax errors.</p>
+</article><article class="item" data-search="assertValidJsonParadoxConfig src/paths/policy.ts Validates every supported JSON config field and rejects unknown properties.">
+    <h3>assertValidJsonParadoxConfig</h3>
+    <p class="muted"><code>src/paths/policy.ts:88:1</code></p>
+    <p>Validates every supported JSON config field and rejects unknown properties.</p>
+</article><article class="item" data-search="assertConfigRecord src/paths/policy.ts Narrows a config object and reports unsupported properties at their exact path.">
+    <h3>assertConfigRecord</h3>
+    <p class="muted"><code>src/paths/policy.ts:141:1</code></p>
+    <p>Narrows a config object and reports unsupported properties at their exact path.</p>
+</article><article class="item" data-search="assertOptionalString src/paths/policy.ts Validates an optional string property in a JSON config object.">
+    <h3>assertOptionalString</h3>
+    <p class="muted"><code>src/paths/policy.ts:161:1</code></p>
+    <p>Validates an optional string property in a JSON config object.</p>
+</article><article class="item" data-search="assertOptionalStringArray src/paths/policy.ts Validates an optional array containing only string values.">
+    <h3>assertOptionalStringArray</h3>
+    <p class="muted"><code>src/paths/policy.ts:177:1</code></p>
+    <p>Validates an optional array containing only string values.</p>
 </article><article class="item" data-search="resolvePackageRoot src/paths/policy.ts Resolves and validates the package root from config and config directory.">
     <h3>resolvePackageRoot</h3>
-    <p class="muted"><code>src/paths/policy.ts:53:1</code></p>
+    <p class="muted"><code>src/paths/policy.ts:196:1</code></p>
     <p>Resolves and validates the package root from config and config directory.</p>
 </article><article class="item" data-search="resolveOutputRoot src/paths/policy.ts Resolves the configured output directory and enforces that it stays inside the package root.">
     <h3>resolveOutputRoot</h3>
-    <p class="muted"><code>src/paths/policy.ts:75:1</code></p>
+    <p class="muted"><code>src/paths/policy.ts:218:1</code></p>
     <p>Resolves the configured output directory and enforces that it stays inside the package root.</p>
 </article><article class="item" data-search="pathExists src/paths/policy.ts Checks whether a filesystem path can be accessed.">
     <h3>pathExists</h3>
-    <p class="muted"><code>src/paths/policy.ts:95:1</code></p>
+    <p class="muted"><code>src/paths/policy.ts:238:1</code></p>
     <p>Checks whether a filesystem path can be accessed.</p>
 </article><article class="item" data-search="assertPathExists src/paths/policy.ts Throws a supplied error message when a required path does not exist.">
     <h3>assertPathExists</h3>
-    <p class="muted"><code>src/paths/policy.ts:107:1</code></p>
+    <p class="muted"><code>src/paths/policy.ts:250:1</code></p>
     <p>Throws a supplied error message when a required path does not exist.</p>
 </article><article class="item" data-search="validateOutputDir src/paths/policy.ts Validates an output directory string before resolving it against the package root.">
     <h3>validateOutputDir</h3>
-    <p class="muted"><code>src/paths/policy.ts:116:1</code></p>
+    <p class="muted"><code>src/paths/policy.ts:259:1</code></p>
     <p>Validates an output directory string before resolving it against the package root.</p>
 </article><article class="item" data-search="splitPathSegments src/paths/policy.ts Splits a configured path into normalized non-empty path segments.">
     <h3>splitPathSegments</h3>
-    <p class="muted"><code>src/paths/policy.ts:143:1</code></p>
+    <p class="muted"><code>src/paths/policy.ts:286:1</code></p>
     <p>Splits a configured path into normalized non-empty path segments.</p>
 </article><article class="item" data-search="assertWithinRoot src/paths/policy.ts Throws when a resolved path is outside the expected package root.">
     <h3>assertWithinRoot</h3>
-    <p class="muted"><code>src/paths/policy.ts:151:1</code></p>
+    <p class="muted"><code>src/paths/policy.ts:294:1</code></p>
     <p>Throws when a resolved path is outside the expected package root.</p>
 </article>
     </section>

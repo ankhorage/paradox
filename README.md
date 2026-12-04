@@ -3,7 +3,7 @@
 
 # Ankhorage Paradox
 
-![license: MIT](./paradox/badges/license.svg) ![npm: v0.6.2](./paradox/badges/npm.svg) ![runtime: bun](./paradox/badges/runtime.svg) ![typescript: strict](./paradox/badges/typescript.svg) ![eslint: checked](./paradox/badges/eslint.svg) ![prettier: checked](./paradox/badges/prettier.svg) ![build: checked](./paradox/badges/build.svg) ![tests: configured](./paradox/badges/tests.svg) ![paradox: canonical](./paradox/badges/docs.svg)
+![license: MIT](./paradox/badges/license.svg) ![npm: v0.7.0](./paradox/badges/npm.svg) ![runtime: bun](./paradox/badges/runtime.svg) ![typescript: strict](./paradox/badges/typescript.svg) ![eslint: checked](./paradox/badges/eslint.svg) ![prettier: checked](./paradox/badges/prettier.svg) ![build: checked](./paradox/badges/build.svg) ![tests: configured](./paradox/badges/tests.svg) ![paradox: canonical](./paradox/badges/docs.svg)
 
 Generates deterministic documentation for TypeScript packages from source declarations and canonical package structure.
 
@@ -31,6 +31,8 @@ examples, but exactly one example below `examples/**` is promoted into README wi
 
 README-promoted usage provides an explicit `@title` and non-empty prose. Code always comes from
 real source declarations rather than duplicated code blocks inside Paradox comments.
+The `paradox.config.json` beside this file demonstrates declarative configuration with editor
+validation from the published JSON Schema and generated output in `docs/`.
 
 ```ts
 export const basicConfig = defineParadoxConfig({
@@ -40,13 +42,15 @@ export const basicConfig = defineParadoxConfig({
 
 ## Configuration
 
-Configures Paradox documentation generation for a package.
+Configures Paradox documentation generation for a package. This shape is accepted from a
+validated `paradox.config.json` file or an existing TypeScript configuration module.
 
 <details>
 <summary>Configuration options</summary>
 
 | Field | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| $schema | `string \| undefined` | no | — |  |
 | mode | `'safe' \| 'write' \| undefined` | no | — |  |
 | collaborators | `boolean \| undefined` | no | — |  |
 | donation | `\| false
@@ -100,10 +104,11 @@ Source: `src/doc-tags/registry.ts:33:14`
 <details>
 <summary>Configuration</summary>
 
-Configures Paradox documentation generation for a package.
+Configures Paradox documentation generation for a package. This shape is accepted from a
+validated `paradox.config.json` file or an existing TypeScript configuration module.
 
 Module: `src/types/config.ts`
-Source: `src/types/config.ts:9:1`
+Source: `src/types/config.ts:10:1`
 
 </details>
 
