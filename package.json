@@ -91,7 +91,7 @@
     "test:standalone": "bun run build && bun test tests/cli.e2e.test.ts tests/capabilities.public-import.test.ts"
   },
   "dependencies": {
-    "@ankhorage/ankh": "^0.13.7",
+    "@ankhorage/ankh": "^0.13.8",
     "@ankhorage/capability": "^0.2.1",
     "@ankhorage/contracts": "^28.5.0",
     "@ankhorage/rules": "^0.2.0",
