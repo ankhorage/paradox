@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.2
+
+### Patch Changes
+
+- 863f8a3: Update dependencies: `@ankhorage/ankh`.
+
 ## 0.7.1
 
 ### Patch Changes
