@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.4
+
+### Patch Changes
+
+- ea4708e: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.7.3
 
 ### Patch Changes
