@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.8
+
+### Patch Changes
+
+- 429d3d7: Update dependencies: `@ankhorage/rules-repository`.
+
 ## 0.7.7
 
 ### Patch Changes
