@@ -92,7 +92,7 @@
   },
   "dependencies": {
     "@ankhorage/ankh": "^0.13.8",
-    "@ankhorage/capability": "^0.2.1",
+    "@ankhorage/capability": "^0.2.4",
     "@ankhorage/contracts": "^28.7.1",
     "@ankhorage/rules": "^0.2.0",
     "@ankhorage/rules-documentation": "^0.3.4",
